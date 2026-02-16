@@ -10,6 +10,9 @@ import {
 } from "@clerk/nextjs";
 import "./globals.css";
 
+import { Toaster } from "@/components/ui/sonner";
+import { SanityLive } from "@/lib/sanity/live";
+
 // Body font - highly readable
 const inter = Inter({
 	variable: "--font-inter",
@@ -92,10 +95,22 @@ export default function RootLayout({
 	return (
 		<ClerkProvider>
 			<html lang="en">
+				<head>
+					{/* Preconnect to external domains for performance */}
+					<link rel="preconnect" href="https://cdn.sanity.io" />
+                    <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
+          />
+				</head>
 				<body
 					className={`${inter.variable} ${plusJakarta.variable} ${geistMono.variable} font-body antialiased`}
 				>
 					{children}
+					<Toaster/>
+					<SanityLive/>
 				</body>
 			</html>
 		</ClerkProvider>
