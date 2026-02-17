@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  BarChart3,
   CreditCard,
   Home,
   LayoutDashboard,
@@ -37,6 +38,12 @@ const navItems = [
     label: "Lead Inbox",
     icon: MessageSquare,
     description: "Buyer inquiries",
+  },
+  {
+    href: "/dashboard/analytics",
+    label: "Analytics",
+    icon: BarChart3,
+    description: "Performance insights",
   },
   {
     href: "/dashboard/profile",
